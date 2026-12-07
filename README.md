@@ -38,3 +38,15 @@ levels.rpf --(exe 密钥)--> 目录表 + placements(2.25M 实体)
         --(bbox 筛选)--> 目标街区模型
         --(GLB/PNG 导出)--> 体素化 --(1 格 = 1 m)--> .litematic
 ```
+
+## 已产出的投影（500×500 m，1:1）
+
+| 文件 | 用途 |
+|---|---|
+| [schematics/gta6_500x500_1to1.litematic](schematics/gta6_500x500_1to1.litematic) | Litematica 原生投影，直接放 .minecraft/schematics/ |
+| [schematics/gta6_500x500_1to1.schem](schematics/gta6_500x500_1to1.schem) | WorldEdit / FAWE / Axiom / Amulet（Sponge v2） |
+| [schematics/README.md](schematics/README.md) | 规格、用法、校验记录 |
+
+目标版本 **Minecraft Java 26.3**（DataVersion 5023）；尺寸 500×134×500，1,088,870 方块。
+
+![top](docs/images/preview_top.png)
