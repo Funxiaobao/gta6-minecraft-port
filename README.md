@@ -1,9 +1,3 @@
-> [!WARNING]
-> **项目已停止（2026-12-07）— 烂尾**
->
-> 容器层（RPF9）、数据层（2.25M 地图实体）都打通了，卡在**外观还原**：用的是碰撞网格，只保留挡人的面，没有窗洞、装饰，也没有贴图与 UV，所以产出是“碎片化的单色 blockout”。
-> 完整复盘与后续正确路线：[POSTMORTEM.md](POSTMORTEM.md)
-
 # GTA6 → Minecraft 移植研究
 
 GTA6（Xbox Series 泄露构建 `v1.0.2.1`）的城市资产如何取出、并转成 Minecraft 地图的调研记录与方案。
@@ -56,3 +50,32 @@ levels.rpf --(exe 密钥)--> 目录表 + placements(2.25M 实体)
 目标版本 **Minecraft Java 26.3**（DataVersion 5023）；尺寸 500×134×500，1,088,870 方块。
 
 ![top](docs/images/preview_top.png)
+
+## 全部公开内容
+
+| 类别 | 位置 | 说明 |
+|---|---|---|
+| 投影文件 | [Release v0.1-blockout](https://github.com/Funxiaobao/gta6-minecraft-port/releases/tag/v0.1-blockout) | schematics.zip（.litematic + .schem）、collision_meshes_500x500.zip（534 个碰撞 GLB，63 MB） |
+| 工具脚本 | [	ools/](tools/) | 见下表，MIT |
+| 地图数据 | [data/placements_500x500.jsonl.gz](data/placements_500x500.jsonl.gz) | 该 500×500 区域的 **24,180 个实体**（位置/旋转/缩放/LOD/archetype），2.3 MB |
+| 地图图像 | [docs/images/](docs/images/) | 全图高度图、山体阴影、带坐标网格的总览 |
+| 调研文档 | [docs/](docs/) | RPF9 探测、文件清单、下载方案、12 个工具横向对比 |
+| 复盘 | [POSTMORTEM.md](POSTMORTEM.md) | 为什么烂尾，下一步该怎么做 |
+
+### tools/
+
+| 脚本 | 作用 |
+|---|---|
+| t_parse.py | 解析 torrent bencode，输出文件清单并校验 InfoHash |
+| uild_schem.py | GLB → 体素 → Sponge .schem（含 NBT 写入） |
+| ox_fast.py | 批量三角面体素化（按边长自适应采样） |
+| solidify.py | 补地形 + 建筑实心化 + 输出投影与预览 |
+| schem2litematic.py | .schem → .litematic（经 litemapy，格式可靠） |
+| ix_schem_air.py | 修调色板缺 minecraft:air 的坑 |
+| make_mc_list.py / make_report.py | 生成文件清单与容器对照报告 |
+
+### 许可
+
+- 代码：MIT（见 [LICENSE](LICENSE)）
+- 文档与自制投影：CC0
+- 游戏素材版权归 Rockstar，本仓库不含游戏原始文件
